@@ -1,0 +1,17 @@
+USE cegit_futurista;
+
+ALTER TABLE cuentas
+ADD COLUMN IF NOT EXISTS mostrar_en_tablero TINYINT(1) NOT NULL DEFAULT 1;
+
+ALTER TABLE configuracion_sistema
+ADD COLUMN IF NOT EXISTS simbolo_secundario VARCHAR(15) NOT NULL DEFAULT 'Bs.',
+ADD COLUMN IF NOT EXISTS tasa_cambio DECIMAL(18,4) NOT NULL DEFAULT 1.0000,
+ADD COLUMN IF NOT EXISTS auto_respaldo_activo TINYINT(1) NOT NULL DEFAULT 0,
+ADD COLUMN IF NOT EXISTS auto_respaldo_intervalo INT NOT NULL DEFAULT 24,
+ADD COLUMN IF NOT EXISTS auto_respaldo_unidad ENUM('minutos', 'horas', 'dias') NOT NULL DEFAULT 'horas',
+ADD COLUMN IF NOT EXISTS ultimo_respaldo_en DATETIME NULL,
+ADD COLUMN IF NOT EXISTS ultimo_respaldo_archivo VARCHAR(255) NULL;
+
+ALTER TABLE movimientos
+ADD COLUMN IF NOT EXISTS tasa_registro DECIMAL(18,4) NULL,
+ADD COLUMN IF NOT EXISTS monto_bs_registro DECIMAL(18,2) NULL;

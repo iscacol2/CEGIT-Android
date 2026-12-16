@@ -1,0 +1,16 @@
+COMPILACIÓN DE CEGIT FUTURISTA PARA ANDROID
+
+1) Instalar Android Studio actualizado y JDK 17 o superior.
+2) Abrir en Android Studio la carpeta CEGIT_Android.
+3) Aceptar la sincronización de Gradle e instalar Android SDK Platform 35.
+4) Esperar a que termine la sincronización.
+5) Ir a Build > Build Bundle(s) / APK(s) > Build APK(s).
+6) El APK de depuración quedará en:
+   app/build/outputs/apk/debug/app-debug.apk
+
+Para publicar o distribuir una versión final, usar Build > Generate Signed Bundle / APK y firmar el APK con una clave propia.
+
+Acceso inicial: admin / admin. Cambiar la contraseña luego de entrar.
+Android mínimo: 6.0 (API 23).
+
+NOTA: el entorno de preparación no dispone de Android SDK ni Gradle, así que el APK no ha sido compilado ni probado aquí. No instales un APK que no haya sido generado por Android Studio siguiendo estos pasos.
