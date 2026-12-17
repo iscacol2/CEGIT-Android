@@ -1,27 +1,38 @@
 
-plugins {
-    id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
-}
+name: Compilar APK CEGIT Futurista
 
-android {
-    namespace 'com.cegit.futurista'
-    compileSdk 35
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - principal
 
-    defaultConfig {
-        applicationId 'com.cegit.futurista'
-        minSdk 23
-        targetSdk 35
-        versionCode 1
-        versionName '5.5.0'
-    }
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
 
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
 
-    kotlinOptions {
-        jvmTarget = '17'
-    }
-}
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Compilar CEGIT
+        run: gradle -p CEGIT_Android assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CEGIT-Futurista-APK
+          path: CEGIT_Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
